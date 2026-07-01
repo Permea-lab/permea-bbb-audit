@@ -1,0 +1,5 @@
+# Pinned dependencies for a verified dataset regeneration (data/regenerate.py).
+# biopython is pinned: pI/aromaticity/gravy are library-version sensitive at the last
+# float bit, and 1.87 is the version used to tolerance-verify against the canonical.
+biopython==1.87
+pandas

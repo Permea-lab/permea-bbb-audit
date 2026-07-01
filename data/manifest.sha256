@@ -1,1 +1,14 @@
+# Canonical dataset identity anchor.
+#
+# The line below is the SHA-256 of the canonical benchmark file, distributed as a
+# Zenodo asset (DOI in data/README.md). It is the byte-level GROUND TRUTH and is
+# verifiable with:  sha256sum -c data/manifest.sha256   (run from the folder holding the file).
+#
+# NOTE ON REGENERATION: `data/regenerate.py` rebuilds this dataset from the public
+# B3Pred Dataset_3 FASTA. That rebuild is *scientifically identical (tolerance-verified)*,
+# NOT byte-identical: sequence_id/sequence/label/length/charge match exactly, while the
+# float-computed features (gravy, pI, aromaticity) match within 1e-9 (last-bit float
+# representation). The original feature-computation code is lost, so the byte-exact SHA
+# below is NOT reproducible by regeneration — use `python data/regenerate.py --verify`
+# for the tolerance check, and this SHA only to identify the canonical Zenodo file.
 2e8d3fc30becfdd00ad7cd25eedd5e6c00df7698747ea358b4cc97f4268f8abf  legacy_bbb_dataset_with_features_rerun_ready.csv
