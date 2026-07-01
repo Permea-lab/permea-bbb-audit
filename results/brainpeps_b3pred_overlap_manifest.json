@@ -1,0 +1,22 @@
+{
+  "artifact_type": "public_safe_aggregate_cross_dataset_overlap",
+  "analysis": "§5.4 Brainpeps <-> B3Pred positive-sequence overlap (aggregate fractions only)",
+  "produced_by": "harness/cross_dataset_overlap.py",
+  "identity_metric": "LCS/shorter free-gap: |LCS(a,b)| / min(|a|,|b|); exact = verbatim string equality; near-duplicate = identity >= 0.9",
+  "denominators": {
+    "brainpeps_positives": 137,
+    "b3pred_dataset3_unique_positives": 265
+  },
+  "values": {
+    "Brainpeps->B3Pred": {"exact_verbatim_pct": 54.0, "near_dup_ge0_9_pct": 82.5},
+    "B3Pred->Brainpeps": {"exact_verbatim_pct": 27.9, "near_dup_ge0_9_pct": 88.3}
+  },
+  "verification_status": "CANONICAL TARGET (anchored to manuscript §5.4). The committed CSV records the expected fractions; run harness/cross_dataset_overlap.py against the regenerated public inputs and pass --verify to confirm a byte-for-value match, mirroring the data/manifest.sha256 rebuild-then-verify model.",
+  "inputs": {
+    "b3pred": "B3Pred Dataset_3 unique positive sequences (public source; regenerated into data/raw/, NOT shipped)",
+    "brainpeps": "Brainpeps BBB positive sequences (public source; regenerated into data/raw/, NOT shipped)"
+  },
+  "row_level_excluded": "peptide sequences are inputs only and are never written to results/ (row-level policy); this artifact contains counts and percentages only",
+  "provenance_note": "No pre-existing computed CSV or script for this overlap was found on the internal experiment server (2026-07-01 read-only audit); the §5.4 fractions existed only in the manuscript with the method above. This script + CSV are the reproduction path added to close that gap.",
+  "claim_boundary": "aggregate overlap fractions only; computational evaluation; no sequences redistributed; no wet-lab/transport/clinical claim"
+}

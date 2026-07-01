@@ -1,6 +1,0 @@
-group,bar_label,pct,kind,note,source
-brainpeps_b3pred,verbatim (exact),54.0,sequence-verified,exact string overlap of positive peptides,manuscript_sec5.4
-brainpeps_b3pred,near-dup fwd (BP->B3Pred),82.5,sequence-verified,alignment identity >= 0.9; Brainpeps -> B3Pred,manuscript_sec5.4
-brainpeps_b3pred,near-dup rev (B3Pred->BP),88.3,sequence-verified,alignment identity >= 0.9; B3Pred -> Brainpeps,manuscript_sec5.4
-b3pred_b3pdb,forward (B3Pred->B3Pdb),100.0,provenance,~100% by construction (B3Pred positives drawn from B3Pdb archive; same group 2021),b3pdb_overlap_arm.csv
-b3pred_b3pdb,reverse (B3Pdb->B3Pred),58.0,secondary,~58% on 465 unique-peptide denom (primary); <=21.6% on 1225 full-DB denom,b3pdb_overlap_arm_manifest.json

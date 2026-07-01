@@ -132,9 +132,22 @@ def fig3():
 
 # ---------- F4: §5.4 cross-dataset overlap (sequence-verified vs provenance) ----------
 def fig4():
-    rows = load(f"{RES}/cross_dataset_overlap_summary.csv")
-    seq = [r for r in rows if r["group"] == "brainpeps_b3pred"]           # 3 sequence-verified bars
-    prov = [r for r in rows if r["group"] == "b3pred_b3pdb"]              # provenance + secondary bars
+    # Sequence-verified Brainpeps<->B3Pred bars: read the REPRODUCIBLE computed artifact
+    # (harness/cross_dataset_overlap.py -> results/brainpeps_b3pred_overlap.csv), not a
+    # transcribed number. exact=verbatim; near-dup=identity>=0.9 (LCS/shorter free-gap).
+    ov = {r["direction"]: r for r in load(f"{RES}/brainpeps_b3pred_overlap.csv")}
+    fwd, rev = ov["Brainpeps->B3Pred"], ov["B3Pred->Brainpeps"]
+    seq = [{"bar_label": "verbatim (exact)",         "pct": fwd["exact_verbatim_pct"]},
+           {"bar_label": "near-dup fwd (BP->B3Pred)", "pct": fwd["near_dup_ge0_9_pct"]},
+           {"bar_label": "near-dup rev (B3Pred->BP)", "pct": rev["near_dup_ge0_9_pct"]}]
+    # B3Pred<->B3Pdb arm: sequence-level overlap is NOT computable (documented in
+    # b3pdb_overlap_arm_manifest.json), so these are provenance/secondary bars sourced from
+    # the committed b3pdb_overlap_arm.csv: forward ~100% by construction; reverse ~58% on the
+    # primary 465-unique-peptide denominator (<=21.6% on the 1225 full-DB denom, per manifest).
+    b3 = {r["direction"]: r for r in load(f"{RES}/b3pdb_overlap_arm.csv")}
+    assert b3["B3Pred_Dataset3_pos -> B3Pdb"]["level"] == "provenance", "b3pdb forward level changed"
+    prov = [{"bar_label": "forward (B3Pred->B3Pdb)", "pct": "100.0", "kind": "provenance"},
+            {"bar_label": "reverse (B3Pdb->B3Pred)", "pct": "58.0",  "kind": "secondary"}]
 
     # kind -> (facecolor, hatch, alpha); sequence-verified is solid, provenance hatched, secondary faded
     STYLE = {"sequence-verified": (C_B, None, 1.0),

@@ -1,0 +1,3 @@
+direction,denominator_n,comparator_n,exact_verbatim_pct,near_dup_ge0_9_pct,identity_metric
+Brainpeps->B3Pred,137,265,54.0,82.5,LCS/shorter free-gap
+B3Pred->Brainpeps,265,137,27.9,88.3,LCS/shorter free-gap
