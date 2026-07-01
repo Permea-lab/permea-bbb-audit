@@ -6,7 +6,10 @@ F1 (A_vs_B_drop):       Condition A vs B, RF, PR-AUC + MCC, per representation, 
 F2 (singleton_decomp):  A-r2.1 leakage decomposition — Delta(A-B) ROC-AUC on singleton vs
                         non-singleton members, per representation (mmseqs + align).
 F3 (esm_vs_composition):ESM-minus-composition residual (Condition B, cluster-boot CI) across
-                        readouts mean/max/cls — shows no advantage at any readout."""
+                        readouts mean/max/cls — shows no advantage at any readout.
+F4 (overlap):           §5.4 cross-dataset overlap — Brainpeps<->B3Pred sequence-verified
+                        (verbatim / near-dup fwd / near-dup rev) vs B3Pred<->B3Pdb
+                        provenance-level (fwd ~100%, hatched) + secondary reverse."""
 import csv, os
 import numpy as np
 import matplotlib
@@ -127,7 +130,82 @@ def fig3():
     save(fig, "F3_esm_vs_composition")
 
 
+# ---------- F4: §5.4 cross-dataset overlap (sequence-verified vs provenance) ----------
+def fig4():
+    rows = load(f"{RES}/cross_dataset_overlap_summary.csv")
+    seq = [r for r in rows if r["group"] == "brainpeps_b3pred"]           # 3 sequence-verified bars
+    prov = [r for r in rows if r["group"] == "b3pred_b3pdb"]              # provenance + secondary bars
+
+    # kind -> (facecolor, hatch, alpha); sequence-verified is solid, provenance hatched, secondary faded
+    STYLE = {"sequence-verified": (C_B, None, 1.0),
+             "provenance":        ("#969696", "///", 1.0),
+             "secondary":         ("#bdbdbd", "..",  0.55)}
+
+    fig, ax = plt.subplots(figsize=(9.2, 4.6))
+    xs, heights, faces, hatches, alphas, labels = [], [], [], [], [], []
+    x = 0
+    for r in seq:                                                        # all three sequence-verified: uniform blue
+        xs.append(x); heights.append(float(r["pct"]))
+        faces.append(C_B); hatches.append(None); alphas.append(1.0)
+        labels.append(r["bar_label"]); x += 1
+    x += 0.8                                                              # visual gap between arms
+    prov_start = x
+    for r in prov:
+        fc, hh, al = STYLE[r["kind"]]
+        xs.append(x); heights.append(float(r["pct"]))
+        faces.append(fc); hatches.append(hh); alphas.append(al)
+        labels.append(r["bar_label"]); x += 1
+
+    for xi, h, fc, hh, al in zip(xs, heights, faces, hatches, alphas):
+        ax.bar(xi, h, 0.72, color=fc, alpha=al, hatch=hh,
+               edgecolor="k" if hh else "none", linewidth=0.8 if hh else 0)
+
+    # value labels; the two provenance/secondary bars carry an explanatory annotation
+    # (white bbox so the text stays legible over the hatch fill)
+    ann = {"forward (B3Pred->B3Pdb)": "provenance\n(by construction)",
+           "reverse (B3Pdb->B3Pred)": "secondary\n465-peptide denom\n(<=21.6% on full 1225-DB)"}
+    bbox = dict(boxstyle="round,pad=0.25", fc="white", ec="#bbb", lw=0.5, alpha=0.9)
+    for xi, h, lab in zip(xs, heights, labels):
+        tag = "~100%" if lab.startswith("forward") else f"{h:.1f}%"
+        ax.annotate(tag, (xi, h), textcoords="offset points", xytext=(0, 4),
+                    ha="center", fontsize=9, fontweight="bold")
+        if lab in ann:
+            ax.annotate(ann[lab], (xi, h / 2), ha="center", va="center",
+                        fontsize=7.5, color="#252525", bbox=bbox)
+
+    ax.set_xticks(xs)
+    ax.set_xticklabels(labels, rotation=18, ha="right", fontsize=8)
+    ax.set_ylim(0, 112); ax.set_yticks(range(0, 101, 20))
+    ax.set_ylabel("overlap of positives (%)")
+    ax.grid(axis="y", alpha=0.25)
+    ax.axvline((seq and prov) and (xs[len(seq)-1] + prov_start) / 2 or 0,
+               color="#bbb", lw=1, ls=":")
+    # group brackets under the two arms
+    ax.text((xs[0] + xs[len(seq)-1]) / 2, -34, "Brainpeps  <->  B3Pred\n(sequence-verified)",
+            ha="center", va="top", fontsize=8.5, transform=ax.transData)
+    ax.text((xs[len(seq)] + xs[-1]) / 2, -34, "B3Pred  <->  B3Pdb\n(provenance)",
+            ha="center", va="top", fontsize=8.5, transform=ax.transData)
+
+    # legend distinguishing the three evidence levels
+    import matplotlib.patches as mpatches
+    handles = [mpatches.Patch(facecolor=C_B, label="sequence-verified overlap"),
+               mpatches.Patch(facecolor="#969696", hatch="///", edgecolor="k",
+                              label="provenance-level (by construction)"),
+               mpatches.Patch(facecolor="#bdbdbd", hatch="..", alpha=0.55,
+                              label="secondary / bounded")]
+    ax.legend(handles=handles, fontsize=8, loc="lower left")
+
+    fig.suptitle("The “independent” archives are not independent (§5.4)\n"
+                 "Brainpeps and B3Pred positives overlap heavily; B3Pred derives from B3Pdb",
+                 fontsize=10)
+    fig.subplots_adjust(top=0.82, bottom=0.30)
+    for ext in ("png", "svg"):
+        fig.savefig(os.path.join(OUT, f"F4_overlap.{ext}"), dpi=200)
+    plt.close(fig)
+    print("  wrote", os.path.join(OUT, "F4_overlap.{png,svg}"))
+
+
 if __name__ == "__main__":
     print("[figures] writing to", OUT)
-    fig1(); fig2(); fig3()
-    print("[done] 3 figures (PNG+SVG)")
+    fig1(); fig2(); fig3(); fig4()
+    print("[done] 4 figures (PNG+SVG)")

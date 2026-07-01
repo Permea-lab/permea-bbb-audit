@@ -1,0 +1,25 @@
+{
+  "artifact_type": "public_safe_aggregate_cross_dataset_overlap",
+  "analysis": "§5.4 cross-dataset overlap summary consolidated for figure F4",
+  "purpose": "Single auditable source of the five overlap percentages plotted in figures/F4_overlap.{png,svg}.",
+  "rows": {
+    "brainpeps_b3pred": {
+      "level": "sequence-verified",
+      "verbatim_exact_pct": 54.0,
+      "near_dup_ge0_9_fwd_bp_to_b3pred_pct": 82.5,
+      "near_dup_ge0_9_rev_b3pred_to_bp_pct": 88.3,
+      "method": "exact string overlap (verbatim) and pairwise alignment identity >= 0.9 (near-duplicate), both directions",
+      "provenance": "transcribed from manuscript §5.4; underlying peptide sequences computed in the internal experiment tree and NOT redistributed (row-level policy)"
+    },
+    "b3pred_b3pdb": {
+      "level": "provenance / secondary (sequence-level overlap NOT computable)",
+      "forward_b3pred_to_b3pdb_pct": 100.0,
+      "forward_basis": "~100% by construction — B3Pred positives are drawn from the B3Pdb archive (same group, 2021)",
+      "reverse_b3pdb_to_b3pred_pct": 58.0,
+      "reverse_basis": "~58% on 465 unique-peptide denominator (PRIMARY, human-confirmed 2026-07-01); <=21.6% on the 1225 full-DB denominator (secondary context)",
+      "source_files": ["results/b3pdb_overlap_arm.csv", "results/b3pdb_overlap_arm_manifest.json"]
+    }
+  },
+  "visual_encoding": "sequence-verified = solid bars; provenance-level (B3Pred->B3Pdb ~100%) = hatched + gray + 'provenance' annotation; secondary/bounded (reverse ~58%) = faded gray + annotation",
+  "claim_boundary": "aggregate overlap fractions only; no sequences redistributed; computational evaluation only; no wet-lab/transport/clinical claim"
+}
