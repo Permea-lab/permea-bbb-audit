@@ -1,0 +1,3 @@
+cluster_method,n_sequences,n_clusters,n_singleton_clusters,pct_singleton_clusters,n_nonsingleton_clusters,n_seq_in_nonsingleton,pct_seq_in_nonsingleton,max_cluster_size,n_pos_total,n_pos_in_nonsingleton,n_pos_in_singleton
+mmseqs_thr0.6,2959,2913,2884,99.0,29,75,2.53,6,269,66,203
+align_thr0.6,2959,2863,2807,98.04,56,152,5.14,6,269,134,135

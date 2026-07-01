@@ -1,0 +1,4 @@
+probe,dim,roc_auc,roc_std,pr_auc,pr_baseline
+length_only,1,0.638,0.0014,0.1419,0.0909
+composition_only,20,0.8437,0.0023,0.4652,0.0909
+physchem5,5,0.8571,0.0014,0.4905,0.0909

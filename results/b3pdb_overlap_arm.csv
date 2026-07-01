@@ -1,0 +1,3 @@
+direction,level,exact_pct,near_dup_ge0_9_pct,denominator,basis
+B3Pred_Dataset3_pos -> B3Pdb,provenance,~100 (by construction),~100 (by construction),265 unique surface positives,"B3Pred positives drawn from B3Pdb archive (same group, 2021); subset by construction"
+B3Pdb -> B3Pred_Dataset3_pos,provenance (range; seq-level unavailable),<= 21.6 (265/1225 full-DB denom),undetermined (natural-subset denom un-fetchable),"1225 total B3Pdb BBBPs (natural subset smaller, 404)",reverse fraction depends on B3Pdb subset; not sequence-confirmed

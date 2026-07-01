@@ -1,0 +1,13 @@
+{
+  "artifact_type": "public_safe_aggregate",
+  "analysis": "A-r2.1 non-singleton leakage contribution",
+  "data_sha256": "2e8d3fc30becfdd00ad7cd25eedd5e6c00df7698747ea358b4cc97f4268f8abf",
+  "reps": [
+    "physchem",
+    "esm2_35m",
+    "esm2_150m"
+  ],
+  "seeds": 5,
+  "k": 5,
+  "claim_boundary": "computational evaluation only; no wet-lab/transport/clinical claim"
+}

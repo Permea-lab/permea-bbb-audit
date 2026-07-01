@@ -1,0 +1,16 @@
+pillar,test,representation,metric,point,p_raw,p_adj_bh,reject_h0_q0.05
+P1_leakage_B_minus_A,physchem,physchem,roc_auc,-0.0234,0.01099,0.02999,True
+P1_leakage_B_minus_A,physchem,physchem,pr_auc,-0.0364,0.09995,0.14993,False
+P1_leakage_B_minus_A,physchem,physchem,mcc,-0.0091,0.8016,0.82459,False
+P1_leakage_B_minus_A,esm2_35m,esm2_35m,roc_auc,-0.0212,0.004,0.01499,True
+P1_leakage_B_minus_A,esm2_35m,esm2_35m,pr_auc,-0.0683,0.001,0.005,True
+P1_leakage_B_minus_A,esm2_35m,esm2_35m,mcc,-0.0614,0.01199,0.02999,True
+P1_leakage_B_minus_A,esm2_150m,esm2_150m,roc_auc,-0.0146,0.02299,0.0431,True
+P1_leakage_B_minus_A,esm2_150m,esm2_150m,pr_auc,-0.0642,0.001,0.005,True
+P1_leakage_B_minus_A,esm2_150m,esm2_150m,mcc,-0.0984,0.001,0.005,True
+P2_esm_minus_composition,esm2_35m_minus_comp,esm2_35m,roc_auc,0.0018,0.7996,0.82459,False
+P2_esm_minus_composition,esm2_35m_minus_comp,esm2_35m,pr_auc,-0.0311,0.12994,0.17718,False
+P2_esm_minus_composition,esm2_35m_minus_comp,esm2_35m,mcc,-0.0174,0.51674,0.64593,False
+P2_esm_minus_composition,esm2_150m_minus_comp,esm2_150m,roc_auc,-0.002,0.82459,0.82459,False
+P2_esm_minus_composition,esm2_150m_minus_comp,esm2_150m,pr_auc,-0.0417,0.02299,0.0431,True
+P2_esm_minus_composition,esm2_150m_minus_comp,esm2_150m,mcc,-0.0537,0.02799,0.04664,True

@@ -1,0 +1,9 @@
+{
+  "artifact_type": "public_safe_aggregate",
+  "analysis": "B-r2.1 matched-negative sensitivity probe",
+  "data_sha256": "2e8d3fc30becfdd00ad7cd25eedd5e6c00df7698747ea358b4cc97f4268f8abf",
+  "seeds": 5,
+  "k": 5,
+  "note": "balanced pos-vs-neg; matched negatives chosen by greedy nearest-neighbour without replacement on standardized features",
+  "claim_boundary": "computational evaluation only; no wet-lab/transport/clinical claim"
+}

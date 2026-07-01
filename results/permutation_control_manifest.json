@@ -1,0 +1,9 @@
+{
+  "artifact_type": "public_safe_aggregate_permutation_control",
+  "analysis": "\u00a74 label-permutation negative control",
+  "data_sha256": "2e8d3fc30becfdd00ad7cd25eedd5e6c00df7698747ea358b4cc97f4268f8abf",
+  "n_perm": 200,
+  "base_rate": 0.09090909090909091,
+  "clusters_file": "results/clusters_thr0.6.tsv",
+  "claim_boundary": "computational evaluation only; no wet-lab/transport/clinical claim"
+}

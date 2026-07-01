@@ -1,0 +1,13 @@
+spec,representation,model,condition,metric,real,null_mean,null_std,null_p2_5,null_p97_5,chance_ref,perm_p_value,n_perm
+physchem_rf,physchem,rf,A,roc_auc,0.8834,0.4976,0.025,0.4449,0.5459,0.5,0.00498,200
+physchem_rf,physchem,rf,A,pr_auc,0.5937,0.0928,0.0074,0.0798,0.1118,0.0909,0.00498,200
+physchem_rf,physchem,rf,B,roc_auc,0.86,0.4984,0.0254,0.4525,0.5441,0.5,0.00498,200
+physchem_rf,physchem,rf,B,pr_auc,0.5573,0.0934,0.0082,0.0805,0.1142,0.0909,0.00498,200
+physchem_logreg,physchem,logreg,A,roc_auc,0.8587,0.4939,0.025,0.4359,0.537,0.5,0.00498,200
+physchem_logreg,physchem,logreg,A,pr_auc,0.4839,0.091,0.0067,0.0772,0.104,0.0909,0.00498,200
+physchem_logreg,physchem,logreg,B,roc_auc,0.8593,0.496,0.0253,0.4431,0.5433,0.5,0.00498,200
+physchem_logreg,physchem,logreg,B,pr_auc,0.4886,0.0919,0.007,0.0786,0.1054,0.0909,0.00498,200
+composition_rf,composition,rf,A,roc_auc,0.9009,0.498,0.0249,0.4433,0.5413,0.5,0.00498,200
+composition_rf,composition,rf,A,pr_auc,0.7366,0.0926,0.0069,0.0791,0.1065,0.0909,0.00498,200
+composition_rf,composition,rf,B,roc_auc,0.8778,0.496,0.0233,0.4538,0.5394,0.5,0.00498,200
+composition_rf,composition,rf,B,pr_auc,0.6649,0.0923,0.0073,0.0809,0.106,0.0909,0.00498,200

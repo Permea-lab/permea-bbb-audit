@@ -1,0 +1,9 @@
+method,threshold,n_sequences,n_clusters,largest_cluster,singletons
+align,0.4,2959,2752,10,2616
+align,0.5,2959,2823,8,2739
+align,0.6,2959,2863,6,2807
+align,0.7,2959,2887,6,2844
+mmseqs,0.4,2959,2907,6,2876
+mmseqs,0.5,2959,2908,6,2877
+mmseqs,0.6,2959,2913,6,2884
+mmseqs,0.7,2959,2919,6,2892

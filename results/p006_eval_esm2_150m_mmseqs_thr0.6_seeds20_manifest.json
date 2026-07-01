@@ -1,0 +1,16 @@
+{
+  "artifact_type": "public_safe_aggregate_honest_eval",
+  "data_sha256": "2e8d3fc30becfdd00ad7cd25eedd5e6c00df7698747ea358b4cc97f4268f8abf",
+  "clusters_file": "results/clusters_thr0.6.tsv",
+  "threshold_label": "0.6",
+  "representation": "esm2_150m",
+  "embeddings": "private_embeddings/esm2_t30_150m.npy",
+  "seeds": 20,
+  "k": 5,
+  "n_boot": 0,
+  "n": 2959,
+  "pos": 269,
+  "neg": 2690,
+  "n_clusters": 2913,
+  "claim_boundary": "computational evaluation only; no wet-lab/transport/clinical claim"
+}

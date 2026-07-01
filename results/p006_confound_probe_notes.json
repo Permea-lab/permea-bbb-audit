@@ -1,0 +1,12 @@
+{
+  "length_distribution": {
+    "pos_n": 269,
+    "neg_n": 2690,
+    "pos_len_mean": 13.39,
+    "neg_len_mean": 16.97,
+    "pos_len_median": 12.0,
+    "neg_len_median": 17.0
+  },
+  "interpretation": "If composition_only ROC \u2248 physchem5/PLM ROC => benchmark is largely composition discrimination (P2). If length_only ROC>>0.5 and pos/neg length differ => assumed-negative confound (P3).",
+  "claim_boundary": "computational evaluation only; no wet-lab/transport/clinical claim"
+}

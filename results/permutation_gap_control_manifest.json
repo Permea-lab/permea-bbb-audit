@@ -1,0 +1,30 @@
+{
+  "artifact_type": "public_safe_aggregate_permutation_gap_control",
+  "analysis": "\u00a74 label-permutation control on the Condition A-B PR-AUC gap",
+  "n_perm": 200,
+  "seed": 12345,
+  "cv_seed": 0,
+  "endpoint": "pr_auc",
+  "model": "rf",
+  "method": "align",
+  "threshold": "0.6",
+  "data_sha256": "2e8d3fc30becfdd00ad7cd25eedd5e6c00df7698747ea358b4cc97f4268f8abf",
+  "clusters_file": "results/clusters_align_thr0.6.tsv",
+  "n_clusters": 2863,
+  "base_rate": 0.09090909090909091,
+  "per_representation": {
+    "physchem": {
+      "observed_gap": 0.0975,
+      "null_mean": -0.0,
+      "null_sd": 0.0052,
+      "perm_p_value": 0.00498
+    },
+    "composition": {
+      "observed_gap": 0.142,
+      "null_mean": 0.0003,
+      "null_sd": 0.0063,
+      "perm_p_value": 0.00498
+    }
+  },
+  "claim_boundary": "computational evaluation only; no wet-lab/transport/clinical claim"
+}

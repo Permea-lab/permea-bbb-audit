@@ -1,0 +1,22 @@
+{
+  "artifact_type": "public_safe_aggregate_provenance",
+  "analysis": "\u00a75.4 B3Pdb overlap arm (provenance-level fallback)",
+  "sequence_level_overlap": "NOT COMPUTED \u2014 B3Pdb sequences un-fetchable",
+  "acquisition_attempts": {
+    "downloads_php": "LIVE (HTTP 200) at https://webs.iiitd.edu.in/raghava/b3pdb/downloads.php",
+    "bulk_files_natural_pep_fa_and_non_nat_pep_fa": "DEAD \u2014 HTTP 404 (server-side; whole download dir incl pdb.tgz 404s)",
+    "springer_supplementary_doi_10_1007_s00429_021_02341_5": "no sequence supplementary present",
+    "browse_blast_interface": "alive (peplen.php 200) but NOT scraped \u2014 rights BLOCKED_OVERLAP_RISK (p-data-004)"
+  },
+  "working_base_url": "https://webs.iiitd.edu.in/raghava/b3pdb/",
+  "dead_old_url_note": "the prior 404 was the bulk .fa fetch; downloads.php base is live but its linked files 404",
+  "counts": {
+    "surface_pos_total": 269,
+    "surface_pos_unique": 265,
+    "b3pdb_total_documented": 1225,
+    "b3pdb_natural_subset": "undetermined (404)",
+    "handoff_cited_465": "used as primary denominator (see denominator_decision)"
+  },
+  "denominator_decision": "unique-peptide denominator = PRIMARY (human-confirmed 2026-07-01): B3Pdb -> B3Pred body value uses 465 unique B3Pdb B3PPs as denominator -> ~58%. The 1225 full-DB count (Kumar 2021b abstract) is retained as secondary context only.",
+  "claim_boundary": "aggregate provenance fractions only; no sequences redistributed; computational evaluation only; no wet-lab/transport/clinical claim"
+}

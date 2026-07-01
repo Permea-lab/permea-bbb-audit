@@ -1,0 +1,18 @@
+{
+  "artifact_type": "public_safe_aggregate_fdr",
+  "summary": {
+    "n_tests": 15,
+    "n_significant_after_bh": 9,
+    "q": 0.05,
+    "n_boot": 2000,
+    "p1_tests": 9,
+    "p1_significant": 7,
+    "p2_tests": 6,
+    "p2_significant": 2,
+    "clustering": "mmseqs_thr0.6",
+    "model": "rf"
+  },
+  "data_sha256": "2e8d3fc30becfdd00ad7cd25eedd5e6c00df7698747ea358b4cc97f4268f8abf",
+  "method": "two-sided cluster-bootstrap p-values, Benjamini-Hochberg FDR q=0.05",
+  "claim_boundary": "computational evaluation only; no wet-lab/transport/clinical claim"
+}
