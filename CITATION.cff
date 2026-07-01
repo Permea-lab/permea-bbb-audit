@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software or the audit results, please cite it as below."
+title: "Permea BBB Audit — Do BBB Peptide Predictors Measure Penetration, or Their Benchmarks?"
+authors:
+  - family-names: "Kim"
+    given-names: "Albert Heekwan"
+    affiliation: "Permea Labs"
+  - family-names: "Papon"
+    given-names: "Rémi"
+    affiliation: "Permea Labs"
+version: "0.1.0"
+doi: "TBD-on-release"
+date-released: "TBD-on-release"
+license: MIT
