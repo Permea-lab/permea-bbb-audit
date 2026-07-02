@@ -2,7 +2,7 @@
 # TRACK B (GPU stretch) — 650M embed+eval, extra seeds (20), threshold 0.5 fill.
 # 650M embedding matrix stays PRIVATE on the server; only aggregate eval CSVs go public.
 set -uo pipefail
-cd .
+cd "$(dirname "$0")/.."
 PY=${PYTHON:-python3}
 CSV=data/raw/legacy_bbb_dataset_with_features_rerun_ready.csv
 export HF_HOME=${HF_HOME:-$HOME/.cache/huggingface}

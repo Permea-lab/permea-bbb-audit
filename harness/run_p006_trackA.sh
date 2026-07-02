@@ -3,7 +3,7 @@
 # mmseqs (headline) + physchem-align (for mmseqs-vs-align contrast), thr 0.4/0.6/0.7.
 # Reuses cached embeddings (no re-embed). Aggregate-only public outputs.
 set -uo pipefail
-cd .
+cd "$(dirname "$0")/.."
 PY=${PYTHON:-python3}
 CSV=data/raw/legacy_bbb_dataset_with_features_rerun_ready.csv
 mkdir -p results logs

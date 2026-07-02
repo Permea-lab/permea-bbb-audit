@@ -19,11 +19,12 @@ Reuses the honest_eval harness (identical splits/models to the main result). Pri
 endpoint per the manuscript: RF, PR-AUC, align tau=0.6. ESM omitted (heavy; physchem +
 20-dim composition are the two model-matched baselines). AGGREGATE-ONLY: observed/null
 summary stats only; no sequences, no per-row scores, no per-permutation dump."""
+import os
 import argparse, csv, json
 import numpy as np
 import honest_eval as he
 
-CSV = "data/raw/legacy_bbb_dataset_with_features_rerun_ready.csv"
+CSV = os.environ.get("PERMEA_DATA", "data/raw/legacy_bbb_dataset_with_features_rerun_ready.csv")
 CLU = "results/clusters_align_thr0.6.tsv"   # align tau=0.6 — manuscript primary threshold
 ENDPOINT = "pr_auc"
 CV_SEED = 0          # single fixed CV seed for observed AND null (same statistic both sides)

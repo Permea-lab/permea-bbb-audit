@@ -3,7 +3,7 @@
 # Run THIS under run_guarded.sh so the GPU lock is held only for the (short) embedding work.
 # Reuses cached weights: caller sets HF_HOME=${HF_HOME:-$HOME/.cache/huggingface} (35M+150M cached there).
 set -e
-cd .
+cd "$(dirname "$0")/.."
 PY=${PYTHON:-python3}
 CSV=data/raw/legacy_bbb_dataset_with_features_rerun_ready.csv
 echo "=== C2 embed phase START $(date) | HF_HOME=$HF_HOME ==="

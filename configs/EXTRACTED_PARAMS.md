@@ -3,8 +3,8 @@
 The evaluation harness (`harness/`) carries no separate config files — all
 hyperparameters are hard-coded in the Python modules or passed as flags by the
 `run_*.sh` / `c2_*.sh` orchestration scripts. This file documents the actual
-values in effect, transcribed verbatim from the source ported from the server
-(`an-internal-gpu-host:.`, read-only copy).
+values in effect, transcribed verbatim from the source documented from the internal experiment record
+(`an-internal-gpu-host:.`, reference values).
 It is the input to the manuscript supplement.
 
 Source of truth for each value is cited as `file:line`.

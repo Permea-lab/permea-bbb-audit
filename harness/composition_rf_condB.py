@@ -7,7 +7,7 @@ import sys, csv, os
 import numpy as np
 import honest_eval as he
 
-CSV = "data/raw/legacy_bbb_dataset_with_features_rerun_ready.csv"
+CSV = os.environ.get("PERMEA_DATA", "data/raw/legacy_bbb_dataset_with_features_rerun_ready.csv")
 CLU = os.environ.get("C2_CLU", "results/clusters_thr0.6.tsv")
 # PUB/embedding overrides via env so C2 can redirect output to scratch and feed alt-readout
 # embeddings WITHOUT touching the committed defaults (same care as A1; no public-repo overwrite).

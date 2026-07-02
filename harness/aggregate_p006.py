@@ -8,7 +8,7 @@ import numpy as np
 EXP = "."
 RES = os.path.join(EXP, "results")
 PUB = "results/p_signal_006_leakage_audit"
-CSV_DATA = "data/raw/legacy_bbb_dataset_with_features_rerun_ready.csv"
+CSV_DATA = os.environ.get("PERMEA_DATA", "data/raw/legacy_bbb_dataset_with_features_rerun_ready.csv")
 EMB = {"esm2_t12_35m": EXP + "/private_embeddings/esm2_t12_35m.npy",
        "esm2_t30_150m": EXP + "/private_embeddings/esm2_t30_150m.npy",
        "esm2_t33_650m": EXP + "/private_embeddings/esm2_t33_650m.npy"}

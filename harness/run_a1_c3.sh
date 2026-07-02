@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-cd .
+cd "$(dirname "$0")/.."
 PY=${PYTHON:-python3}
 CSV=data/raw/legacy_bbb_dataset_with_features_rerun_ready.csv
 echo "=== START $(date) ==="

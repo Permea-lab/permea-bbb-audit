@@ -14,12 +14,13 @@ Method (harness-consistent, reuses honest_eval):
     subset. Leakage advantage = A inflated over B; it should be ~0 on singletons and
     positive on non-singletons.
 AGGREGATE-ONLY output: cluster-size counts + metric deltas. No sequences, no per-row scores."""
+import os
 import csv, json
 import numpy as np
 from sklearn.metrics import roc_auc_score, average_precision_score
 import honest_eval as he
 
-CSV = "data/raw/legacy_bbb_dataset_with_features_rerun_ready.csv"
+CSV = os.environ.get("PERMEA_DATA", "data/raw/legacy_bbb_dataset_with_features_rerun_ready.csv")
 CLUSTERS = [("mmseqs_thr0.6", "results/clusters_thr0.6.tsv"),
             ("align_thr0.6", "results/clusters_align_thr0.6.tsv")]
 EMB = {"esm2_35m": "private_embeddings/esm2_t12_35m.npy",

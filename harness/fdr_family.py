@@ -9,11 +9,12 @@ bootstrap two-sided p = 2*min(P(delta<=0), P(delta>=0)) from the resampled delta
 fully consistent with the committed cluster-bootstrap CIs (same resampler, same n_boot, seed 0).
 
 AGGREGATE-ONLY. Headline clustering = mmseqs thr 0.6. RF model (the headline / model-matched one)."""
+import os
 import csv, json
 import numpy as np
 import honest_eval as he
 
-CSV = "data/raw/legacy_bbb_dataset_with_features_rerun_ready.csv"
+CSV = os.environ.get("PERMEA_DATA", "data/raw/legacy_bbb_dataset_with_features_rerun_ready.csv")
 CLU = "results/clusters_thr0.6.tsv"
 E35 = "private_embeddings/esm2_t12_35m.npy"
 E150 = "private_embeddings/esm2_t30_150m.npy"

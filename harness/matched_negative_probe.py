@@ -14,13 +14,14 @@ Method:
   * RF (honest_eval factory) under stratified 5-fold CV x 5 seeds; report ROC-AUC / PR-AUC
     mean+/-sd for both feature sets (physchem, composition), and the metric DROP under matching.
 AGGREGATE-ONLY output: AUC summaries and drops; no sequences, no per-row scores."""
+import os
 import csv, json
 import numpy as np
 from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import roc_auc_score, average_precision_score
 import honest_eval as he
 
-CSV = "data/raw/legacy_bbb_dataset_with_features_rerun_ready.csv"
+CSV = os.environ.get("PERMEA_DATA", "data/raw/legacy_bbb_dataset_with_features_rerun_ready.csv")
 SEEDS = list(range(5))
 K = 5
 AAS = "ACDEFGHIKLMNPQRSTVWY"

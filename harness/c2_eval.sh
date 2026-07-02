@@ -6,7 +6,7 @@
 # model-matched baseline); honest_eval = ESM B vs A point estimates + paired-delta CIs.
 # IDEMPOTENT: each step is skipped if its output CSV already exists (safe to re-run).
 set -e
-cd .
+cd "$(dirname "$0")/.."
 PY=${PYTHON:-python3}
 CSV=data/raw/legacy_bbb_dataset_with_features_rerun_ready.csv
 SCRATCH=${SCRATCH:-$(mktemp -d)}

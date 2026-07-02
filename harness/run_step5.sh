@@ -3,7 +3,7 @@
 # Full settings (--seeds 5 --n-boot 2000). Aggregate-only CSV outputs in results/.
 # Embeddings are row-aligned private .npy (kept out of git).
 set -e
-cd .
+cd "$(dirname "$0")/.."
 PY=${PYTHON:-python3}
 CSV=data/raw/legacy_bbb_dataset_with_features_rerun_ready.csv
 

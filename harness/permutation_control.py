@@ -8,11 +8,12 @@ p-value for each real metric against its own null.
 
 Reuses the honest_eval harness so the splits/models are identical to the main result.
 AGGREGATE-ONLY: null summary stats + p-values; no sequences, no per-row scores."""
+import os
 import argparse, csv, json
 import numpy as np
 import honest_eval as he
 
-CSV = "data/raw/legacy_bbb_dataset_with_features_rerun_ready.csv"
+CSV = os.environ.get("PERMEA_DATA", "data/raw/legacy_bbb_dataset_with_features_rerun_ready.csv")
 CLU = "results/clusters_thr0.6.tsv"
 AAS = "ACDEFGHIKLMNPQRSTVWY"; AIDX = {a: i for i, a in enumerate(AAS)}
 RANK = ["roc_auc", "pr_auc"]
