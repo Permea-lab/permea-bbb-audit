@@ -1,4 +1,4 @@
-# Permea BBB Audit — Do BBB Peptide Predictors Measure Penetration, or Their Benchmarks?
+# Reproducibility package — Do Blood–Brain Barrier Peptide Predictors Measure Penetration, or Their Benchmarks? A Construct-Validity Audit
 
 Reproducibility package for the construct-validity audit of blood–brain barrier (BBB) peptide-penetration predictors (Permea Labs, Paper 1).
 
@@ -31,7 +31,7 @@ bash run.sh
 
 ## Paper & data
 - Preprint: bioRxiv — link on posting
-- Archived snapshot: Zenodo DOI — on release
+- Archived snapshot: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21134112.svg)](https://doi.org/10.5281/zenodo.21134112) (concept DOI, all versions; this release: 10.5281/zenodo.21134113)
 - Benchmark data: B3Pred Dataset_3, Zenodo DOI 10.5281/zenodo.20093418 (MIT License; Kumar et al. 2021).
 - Datasets are pointed to at their original public sources; nothing curated is re-hosted.
 
