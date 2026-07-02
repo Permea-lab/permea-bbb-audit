@@ -20,7 +20,7 @@ differ from the canonical at the last floating-point bit (~1e-15) because that d
 exact Python/NumPy/BLAS stack that produced the canonical, which is not fully pinned; gravy in
 addition carries a lost-code accumulation difference. length and charge are exact integers
 stored as floats. The canonical CSV itself is distributed as a Zenodo asset
-(DOI in data/README.md) and is the byte-level ground truth / identity anchor; its SHA-256 is
+(Zenodo DOI 10.5281/zenodo.20093418 (MIT License)) and is the byte-level ground truth / identity anchor; its SHA-256 is
 recorded in data/manifest.sha256. This script is the open regeneration path, not a bit-for-bit
 rebuild of a lost artifact.
 
@@ -44,6 +44,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(HERE, "raw")
 CANONICAL_NAME = "legacy_bbb_dataset_with_features_rerun_ready.csv"
 
+# Data source (permanent, citable):
+#   B3Pred Dataset_3 (Kumar, Patiyal, Dhall, Sharma & Raghava, 2021,
+#   Pharmaceutics 13:1237, doi:10.3390/pharmaceutics13081237).
+#   Archived under Zenodo DOI 10.5281/zenodo.20093418, MIT License.
+#   The webs.iiitd.edu.in FASTA URLs below are the same sequences at the
+#   original web server; either source reconstructs an identical benchmark.
 SOURCES = {  # label -> (filename in data/raw/, public URL)
     1: ("Positive_B3PPs.fasta", "https://webs.iiitd.edu.in/raghava/b3pred/Datasets/Positive_B3PPs.fasta"),
     0: ("Negative_Random.fasta", "https://webs.iiitd.edu.in/raghava/b3pred/Datasets/Negative_Random.fasta"),
@@ -134,7 +140,7 @@ def verify(regen, canonical_path):
     import pandas as pd
     if not os.path.exists(canonical_path):
         sys.exit(f"[verify] canonical not found: {canonical_path}\n"
-                 "Download the canonical CSV (Zenodo asset; DOI in data/README.md) into data/raw/.")
+                 "Download the canonical CSV (Zenodo asset; Zenodo DOI 10.5281/zenodo.20093418 (MIT License)) into data/raw/.")
     canon = pd.read_csv(canonical_path)
     if len(canon) != len(regen):
         sys.exit(f"[verify] FAIL: row count regen={len(regen)} vs canonical={len(canon)}")

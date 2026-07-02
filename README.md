@@ -10,7 +10,7 @@ Clone it and reproduce every aggregate number in the paper — leakage (Conditio
 ## Reproducibility model: rebuild-then-verify
 No raw sequences, per-row predictions, or embedding matrices are shipped. Instead:
 1. `data/regenerate.py` rebuilds the exact benchmark from documented public sources.
-2. `data/manifest.sha256` lets you confirm the rebuilt dataset is byte-identical (canonical SHA-256 `2e8d3fc3…f8abf`).
+2. `data/manifest.sha256` lets you confirm the rebuilt dataset is scientifically identical to the canonical file (tolerance-verified: sequences/ids/labels/length/charge exact; GRAVY/pI/aromaticity within 1e-9), pinned to canonical SHA-256 `2e8d3fc3…f8abf`.
 3. The ESM-2 embedding cache is provided as a separate Zenodo asset (or regenerable via the embed script) — it is not in this repo, to keep it lightweight.
 
 ## Quickstart (target: ~3 minutes on CPU)
@@ -32,6 +32,7 @@ bash run.sh
 ## Paper & data
 - Preprint: bioRxiv — link on posting
 - Archived snapshot: Zenodo DOI — on release
+- Benchmark data: B3Pred Dataset_3, Zenodo DOI 10.5281/zenodo.20093418 (MIT License; Kumar et al. 2021).
 - Datasets are pointed to at their original public sources; nothing curated is re-hosted.
 
 ## Citation
@@ -39,3 +40,4 @@ See `CITATION.cff`.
 
 ## License
 Code under MIT (`LICENSE`). Dataset content remains under its original sources' terms; this repo redistributes no curated sequences.
+The benchmark sequences originate from B3Pred Dataset_3 (Zenodo 10.5281/zenodo.20093418), released under the MIT License; that dataset is cited, not re-hosted.
