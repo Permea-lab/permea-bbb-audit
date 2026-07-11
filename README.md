@@ -178,7 +178,6 @@ If you use this harness or its results:
 ```
 
 - **Concept DOI (always resolves to the latest release):** [10.5281/zenodo.21134112](https://doi.org/10.5281/zenodo.21134112)
-- **Preprint:** bioRxiv — *link added on posting* (`BIORXIV/2026/736171`)
 - Machine-readable metadata: [`CITATION.cff`](CITATION.cff)
 
 ---
