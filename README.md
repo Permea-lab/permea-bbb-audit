@@ -11,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Reproducible on CPU](https://img.shields.io/badge/reproduce-CPU--only-brightgreen.svg)](#reproduce-it-yourself)
 
-*An open, fixed evaluation harness — reproduce every number on a laptop.*
+*An open, fixed evaluation harness — bit-exact on x86_64 with the pinned environment.*
 
 </div>
 
@@ -117,7 +117,12 @@ it as a separate Zenodo asset, or you can regenerate it with the embed script.
 
 ## Reproduce it yourself
 
-Everything reproduces on commodity hardware — **CPU only**, in minutes.
+CPU only, in minutes. **The published numbers are bit-exact on x86_64 with the pinned
+environment** (Python 3.10.12, scikit-learn 1.7.2, NumPy 2.2.6, SciPy 1.15.3). On arm64
+(Apple Silicon) ROC-AUC reproduces exactly, but PR-AUC and MCC deviate by ~0.001 (e.g. RF/physchem
+Condition-B MCC 0.479 → 0.478) — floating-point summation order differs across architectures, and
+the F1-maximising operating point can land on an adjacent grid point. That deviation is expected
+numerical behaviour, not a bug.
 
 ```bash
 git clone https://github.com/Permea-lab/permea-bbb-audit
@@ -131,7 +136,7 @@ What `run.sh` does:
 
 ```mermaid
 flowchart LR
-    A["Public source<br/>(Zenodo DOI, MIT)"] -->|regenerate| B["Canonical dataset<br/>verify SHA-256"]
+    A["Public source<br/>(B3Pred web server, MIT)"] -->|regenerate| B["Canonical dataset<br/>verify SHA-256"]
     B --> C["Identity clustering<br/>MMseqs2 + alignment"]
     F["ESM-2 embedding cache<br/>(fetched from Zenodo)"] --> D
     C --> D["Condition A vs B<br/>evaluation harness"]
@@ -139,11 +144,17 @@ flowchart LR
 ```
 
 - **No GPU needed** — `run.sh` fetches the precomputed ESM-2 embedding cache (a separate Zenodo
-  asset), so a laptop reproduces every reported number on CPU.
-- The dataset is **rebuilt from a permanent public source** (Zenodo
-  [`10.5281/zenodo.20093418`](https://doi.org/10.5281/zenodo.20093418), MIT License) and verified
-  against the published SHA-256. Nothing curated is re-hosted.
-- The MMseqs2 binary ships under `tools/mmseqs/bin` and must be on your `PATH` for the clustering step.
+  asset), so the evaluation runs on CPU alone.
+- The dataset is **rebuilt from its public source** — the B3Pred FASTAs at
+  `https://webs.iiitd.edu.in/raghava/b3pred/` (Kumar et al. 2021,
+  [doi:10.3390/pharmaceutics13081237](https://doi.org/10.3390/pharmaceutics13081237)) — and
+  verified against the published SHA-256. Nothing curated is re-hosted. Note that this source is a
+  live web server, not an archive: reproduction depends on it remaining retrievable.
+- **MMseqs2 must be installed and on your `PATH`** for the clustering step
+  (`conda install -c bioconda mmseqs2`, or a static binary from
+  [github.com/soedinglab/MMseqs2](https://github.com/soedinglab/MMseqs2)). Cluster assignments are
+  sensitive to the MMseqs2 build; the canonical cluster artifacts are deposited under
+  `results/clusters/` so the published numbers can be reproduced without re-clustering.
 
 **Want to audit your own predictor?** Point the harness at your scores and run the same
 identity-controlled, model-matched protocol — that's what it's for.
