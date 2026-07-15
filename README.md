@@ -140,9 +140,10 @@ flowchart LR
 
 - **No GPU needed** — `run.sh` fetches the precomputed ESM-2 embedding cache (a separate Zenodo
   asset), so a laptop reproduces every reported number on CPU.
-- The dataset is **rebuilt from a permanent public source** (Zenodo
-  [`10.5281/zenodo.20093418`](https://doi.org/10.5281/zenodo.20093418), MIT License) and verified
-  against the published SHA-256. Nothing curated is re-hosted.
+- The dataset is **rebuilt from a permanent public source** — the B3Pred Dataset_3 source FASTAs
+  (machine-readable mirror), Zenodo concept DOI
+  [`10.5281/zenodo.21364256`](https://doi.org/10.5281/zenodo.21364256) (always resolves to the latest
+  version) — and verified against the SHA-256 anchor in `data/manifest.sha256`. Nothing curated is re-hosted.
 - The MMseqs2 binary ships under `tools/mmseqs/bin` and must be on your `PATH` for the clustering step.
 
 **Want to audit your own predictor?** Point the harness at your scores and run the same
@@ -187,8 +188,9 @@ If you use this harness or its results:
 
 - **Code / harness:** MIT — see [`LICENSE`](LICENSE).
 - **Manuscript & figures:** CC-BY 4.0.
-- **Source dataset:** B3Pred `Dataset_3`, MIT License (Kumar et al., 2021; Zenodo
-  [`10.5281/zenodo.20093418`](https://doi.org/10.5281/zenodo.20093418)) — regenerated, not redistributed.
+- **Source dataset:** B3Pred `Dataset_3`, MIT License (Kumar et al., 2021). Machine-readable source
+  FASTAs archived at Zenodo concept DOI
+  [`10.5281/zenodo.21364256`](https://doi.org/10.5281/zenodo.21364256) — regenerated, not redistributed.
 
 ---
 
