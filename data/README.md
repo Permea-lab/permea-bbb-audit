@@ -29,20 +29,28 @@ What `regenerate.py` **does** reproduce, verified against the canonical:
 
 A <1e-9 shift in these features leaves every downstream analysis result unchanged, so the
 regenerated table is **scientifically identical** to the canonical. The canonical file itself is
-distributed as a **Zenodo asset** and remains the byte-level ground truth / identity anchor.
+a **local verification anchor** and remains the byte-level ground truth / identity anchor.
 
-- Canonical Zenodo DOI: _pending deposit_ (the canonical CSV is uploaded there; its SHA-256 is in `manifest.sha256`).
+- The canonical CSV is **not separately deposited or re-hosted** (aggregate-only policy). It is
+  identified only by its SHA-256 in `manifest.sha256`, and a scientifically identical copy is
+  regenerated from the source FASTAs by `regenerate.py`.
 
 ## How to reproduce
 
 ```bash
 pip install -r data/requirements.txt          # biopython==1.87, pandas
-# Download the canonical CSV (Zenodo asset) into data/raw/ for --verify, then:
+# Place your held canonical CSV (or a regenerated copy) into data/raw/ for --verify, then:
 python data/regenerate.py --verify
 # -> [verify] PASS — scientifically identical to canonical
 ```
 
-`regenerate.py` fetches the two public FASTA files into `data/raw/` if absent:
+`regenerate.py` fetches the two source FASTA files into `data/raw/` if absent.
+
+Permanent, citable source of these sequences — **B3Pred Dataset_3 source FASTAs (machine-readable
+mirror)**, Zenodo concept DOI [`10.5281/zenodo.21364256`](https://doi.org/10.5281/zenodo.21364256)
+(always resolves to the latest version).
+
+The same sequences also live at the original B3Pred web server (mutable, not archival):
 
 - positives (269): `https://webs.iiitd.edu.in/raghava/b3pred/Datasets/Positive_B3PPs.fasta`
 - negatives (2,690): `https://webs.iiitd.edu.in/raghava/b3pred/Datasets/Negative_Random.fasta`
@@ -62,9 +70,12 @@ The canonical additionally carries a constant operational column `source = "lega
 
 ## Provenance & honesty notes
 
-- Source: B3Pred (Kumar et al. 2021, doi:10.3390/pharmaceutics13081237),
-  `https://webs.iiitd.edu.in/raghava/b3pred/`. Dataset rights/licensing are the original source's;
-  this repo re-hosts **no** curated sequences.
+- Source: B3Pred (Kumar et al. 2021, doi:10.3390/pharmaceutics13081237). Permanent machine-readable
+  archive of the source FASTAs: Zenodo concept DOI
+  [`10.5281/zenodo.21364256`](https://doi.org/10.5281/zenodo.21364256) (always resolves to the latest
+  version). Original upstream `https://webs.iiitd.edu.in/raghava/b3pred/` is mutable and not archival;
+  the authors' Zenodo record `10.5281/zenodo.20093418` is PDF-only (no machine-readable sequences).
+  Dataset rights/licensing are the original source's; this repo re-hosts **no** curated sequences.
 - The original `compute_features.py` (which produced the canonical) is lost; byte-identical SHA
   reproduction is therefore impossible and is not claimed. This is documented transparently rather
   than papered over.
